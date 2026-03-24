@@ -571,7 +571,7 @@ namespace ALOud.Services.Data
                     Price = 720m,
                     Stock = 80,
                     Families = new[] { "Citrus", "Floral" },
-                    Notes = new[] { ("Pomme", "Top"), ("Citron", "Top"), ("Cèdre", "Top"), ("Jasmin", "Middle"), ("Bambou", "Middle"), ("Rose Blanche", "Middle"), ("Ambre", "Base"), ("Musc Blanc", "Base"), ("Cèdre", "Base") },
+                    Notes = new[] { ("Pomme", "Top"), ("Citron", "Top"), ("Jasmin", "Middle"), ("Bambou", "Middle"), ("Rose Blanche", "Middle"), ("Ambre", "Base"), ("Musc Blanc", "Base"), ("Cèdre", "Base") },
                     Accords = new[] { ("Citrus", "Strong"), ("Fresh", "Strong"), ("Floral", "Medium") },
                     Tags = new[] { "Estival", "Frais", "Méditerranéen", "Classique" },
                     Seasons = new[] { "Printemps", "Été" },

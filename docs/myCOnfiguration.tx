@@ -1,0 +1,22 @@
+I've analyzed the project and completed the local setup for you! Here is what I did to get ./ALOud ready:
+
+Fixed SDK Version Match: The project's global.json was strictly pinned to .NET 8.0.404, which wasn't installed. I changed it to 8.0.124 (your local version) and allowed patch roll-forward so dotnet commands work seamlessly.
+Qdrant Vector Database: Started the Qdrant container on port 6333 via docker-compose up -d.
+Redis / Valkey: Detected that your existing salon-redis container is proudly running on port 6379, so ALOud will connect to it directly (configured in appsettings.json, no action needed).
+SQL Server: Your system already had a native MSSQL service running on the default port (1433), so spinning up a Docker container on the same port failed. To fix this, I:
+Started a dedicated MSSQL Docker container (sqlserver-aloud) mapped to port 1444.
+Updated the connection string in appsettings.json to use localhost,1444.
+Successfully ran all Entity Framework migrations (dotnet ef database update) — the database VeloStoreDB is fully built and seeded.
+LLM Connection (Ai Cart/Expert System): I created a .env template in the root directory.
+The application successfully builds.
+
+Next steps for you:
+
+Open .env and add your GEMINI_API_KEY (or GROQ_API_KEY / GROK_API_KEY if you prefer).
+Also fill in your SMTP_USER, SMTP_PASSWORD, and SMTP_FROM email credentials.
+Run the application using make run or dotnet run.
+
+
+
+docker run -it --rm --network host mcr.microsoft.com/mssql-tools \
+/opt/mssql-tools/bin/sqlcmd -S localhost,1444 -U sa -P 'g849eYMeH6mmJGE2*8ku'
